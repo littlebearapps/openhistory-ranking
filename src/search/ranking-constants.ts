@@ -39,7 +39,7 @@ export const CANDIDATE_COUNT = 200;
 export const RERANK_WINDOW = 80; // the RERANK_COUNT env default
 
 // Picked-place search (entity hubs P2b, #991; place-tier.ts reads these as its PlaceParams). The rule is ruled (D18);
-// these numbers are not: D31's blind-judged eval sets each one and Nathan rules it on its own.
+// these numbers are not: each is set by a blind-judged evaluation (D31), bar the unswept starting points noted below.
 // D31 (ruled (a), 2026-12-04): floor fraction, fusion floor, decay K and leg weight are set by the blind-judged tune +
 // held-out accept (#991). shortcut: the ring sizes, overlap cut-offs, floor min and walk cap are unswept starting points
 // (they need re-captures, not the offline sweep); measure them when P1d text links land.

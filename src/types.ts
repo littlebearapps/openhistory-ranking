@@ -1,8 +1,5 @@
 /**
- * Semantic Librarian Local — Type Definitions
- *
- * Ported from workers/semantic-librarian/src/types.ts and ingest.ts,
- * with Cloudflare-specific types (Env, bindings) removed.
+ * Shared record and search types.
  */
 
 // =============================================================================

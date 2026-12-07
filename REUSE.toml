@@ -1,6 +1,6 @@
 version = 1
-SPDX-PackageName = "open-history-ranking"
-SPDX-PackageDownloadLocation = "https://github.com/littlebearapps/open-history-ranking"
+SPDX-PackageName = "openhistory-ranking"
+SPDX-PackageDownloadLocation = "https://github.com/littlebearapps/openhistory-ranking"
 
 [[annotations]]
 path = ["src/**", "test/**", "package.json", "package-lock.json", "tsconfig.json", "vitest.config.ts", ".gitignore", ".github/**"]
@@ -9,7 +9,7 @@ SPDX-FileCopyrightText = "2024-2026 Nathan Schram, trading as Little Bear Apps"
 SPDX-License-Identifier = "AGPL-3.0-or-later"
 
 [[annotations]]
-path = ["README.md", "CONTRIBUTING.md", "SECURITY.md", "REUSE.toml", "reference-data/**", "benchmarks/**"]
+path = ["README.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md", "REUSE.toml", "reference-data/**", "benchmarks/**"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2024-2026 Nathan Schram, trading as Little Bear Apps"
 SPDX-License-Identifier = "CC-BY-4.0"

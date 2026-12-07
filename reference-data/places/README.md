@@ -1,9 +1,8 @@
 # Place backbone: ABS ASGS Edition 4 units, containment, postcodes, historical names
 
-One edition-qualified id per place, with its containing areas, for the entity-hubs place layer (#991). P1's link
+One edition-qualified id per place, with its containing areas, for the entity-hubs place layer. P1's link
 builder, P1c/P1d, P2b's rings and tiers and P3b's picker read it through `src/search/place-backbone.ts`. It is
-reference data only: no record is stored, changed or re-embedded. Plan:
-`docs/plans/entity-hubs-2026-11-13/01b-backbone.md` (D17, D20–D22).
+reference data only: no record is stored, changed or re-embedded.
 
 ## Attribution and licences
 
@@ -14,9 +13,9 @@ reference data only: no record is stored, changed or re-embedded. Plan:
 - **VICNAMES:** Register of Geographic Place Names (VICNAMES), State of Victoria, via DataVic, CC BY 4.0
   (`open-data-platform:gnr`).
 - **Wikidata:** structured data released under CC0 (no attribution required; credited anyway).
-- **Indigenous place names (the P4 carve-out):** VICNAMES rows flagged `aboriginal_origin` (and their
-  `aboriginal_origin: true` rows in `aliases.jsonl`) are Aboriginal names shared on their custodians' terms. Keep the
-  flag wherever a row travels, and leave them out of any public export until that export's carve-out says otherwise.
+- **Indigenous place names:** VICNAMES rows flagged `aboriginal_origin` (and their `aboriginal_origin: true` rows in
+  `aliases.jsonl`) are Aboriginal names. Keep the flag wherever a row travels. They keep their custodians' terms, as
+  set out in `reference-data/place-aliases/README.md`.
 - **Postcodes** come from ABS POA 2026 only. Australia Post data, and any list derived from it, is barred (D17: its
   terms forbid publishing, derivatives and combining).
 
@@ -50,7 +49,7 @@ so their area is 0).
   ABS non-spatial codes ("No usual address", "Migratory - Offshore - Shipping") have null geometry and area 0.
 - **Containment:** `{"child","parent","share"}`, `share` = the child's Mesh Block area inside the parent ÷ the child's
   area (6 dp). Recorded parents: SAL → LGA, UCL, SA2–SA4, GCCSA, state; UCL → LGA, SA2–SA4, GCCSA, state; LGA → SA4,
-  GCCSA, state; SA2 → SA3 upward, and so on (`PARENT_KINDS` in the build). SAL, LGA and POA don't nest (ABS: "no
+  GCCSA, state; SA2 → SA3 upward, and so on. SAL, LGA and POA don't nest (ABS: "no
   connection between SAL and LGA"), so a straddling unit has several parents of a kind and the largest share is its
   dominant parent. The overlap 2·O/(Q+D) of any recorded pair is `2·share·Q/(Q+D)`.
 - **Postcode:** `{"poa","sal","share"}`, `share` = the POA's area in that SAL; a POA's shares sum to 1. PO-Box-only
@@ -91,29 +90,16 @@ Committed pulls (2026-11-14): `src/vicnames-historical.csv` sha256
 `src/wikidata-asgs.csv` sha256 `74d261d4ad68763881b998155703bc42c100f66a7a4b97d0f23016123782a139`
 (`src/wikidata-asgs.rq` against `https://query.wikidata.org/sparql`, `Accept: text/csv`).
 
-## Rebuild (per ASGS edition, by hand — no cron, $0)
+## Rebuild
 
-```bash
-mkdir -p /tmp/place-backbone-abs-src && cd /tmp/place-backbone-abs-src   # outside the repo
-UA="<INDEXER_USER_AGENT from src/lib/user-agent.ts>"
-curl -fL -A "$UA" -O "<each ABS file above>"        # one polite download per file
-unzip -o '*.zip' '*.gpkg'
-cd <repo>
-npx tsx scripts/build-place-backbone.ts --src /tmp/place-backbone-abs-src
-# the two pulls are refreshed by hand only when wanted (the WFS query and .rq above), then:
-npx tsx scripts/build-place-aliases.ts --nonabs /tmp/place-backbone-abs-src/ASGS_Ed4_Non_ABS_Structures_GDA2020.gpkg
-npx tsx scripts/build-place-sameas.ts      # offline; prints rows + drop counts; byte-stable on a re-run
-```
-
-Both scripts open the files read-only and never touch the live DB or the network. The backbone build takes ~1 min
-and ~2 GB RSS (the MB join holds ~375k Mesh Blocks). It prints one `[place-backbone] kind=… units=… shares_ok=… sha=…`
-line per kind and an exit-gate check line (every SAL's dominant state is its own; every SA2 has one SA3 at share 1);
-2026-11-14: 15,358/15,358 and 2,552/2,552, and MB-sum area = ABS area to 4 dp for every Ed. 4 kind.
+Built by a script in Open History's private repository; the inputs and their sha256 are listed above. The build reads
+the files without network access and checks that every SAL's dominant state is its own and every SA2 has one SA3 at
+share 1; 2026-11-14: 15,358/15,358 and 2,552/2,552, and MB-sum area = ABS area to 4 dp for every Ed. 4 kind.
 
 **UCL 2021 on Ed. 4 Mesh Blocks** is a geometry join: each MB goes to the UCL polygon holding its R-tree box centre.
 Per-UCL MB-sum area ÷ ABS area: p25–p75 1.000, Sydney 0.998, Melbourne 1.002, Ballarat 1.000, p95 1.42 (small towns
 whose fringe MB is large). The SA1 correspondence route was tried first and lost Sydney and Melbourne outright. UCL
 2026 (Oct 2027) replaces this with an exact MB join and new `ucl-2026-…` ids, which add to these rather than replace them.
 
-A new edition renames the tables and columns (`*_2026_*`), so the build fails loudly until `SPECS` and `INPUTS` are
+A new edition renames the tables and columns (`*_2026_*`), so the build fails loudly until it is
 updated. Any change to these six files changes `backboneGeneration()`.

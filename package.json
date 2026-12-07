@@ -1,5 +1,5 @@
 {
-  "name": "open-history-ranking",
+  "name": "openhistory-ranking",
   "version": "1.0.0",
   "private": true,
   "description": "How Open History ranks search results: the ranking core, its constants and reference data, published as a one-way export.",

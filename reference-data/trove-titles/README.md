@@ -1,16 +1,15 @@
 # Trove newspaper titles: place of publication, reach, audience
 
-One row per Trove newspaper title, keyed by `trove_publication_id`, for the entity-hubs place layer (#991). An article
+One row per Trove newspaper title, keyed by `trove_publication_id`, for the entity-hubs place layer. An article
 gets a **published in** place by joining its `trove_publication_id` to this file: no article row is written, no hash
 input changes and nothing is re-embedded (D23, D25). Published in is never `about`, so it never sets a place tier
-(D27). Loader: `src/search/title-places.ts` (`titlePlace()`, `titlesIn()`); build: `scripts/build-title-places.ts`.
-Plan: `docs/plans/entity-hubs-2026-11-13/01c-newspaper-places.md`.
+(D27). Loader: `src/search/title-places.ts` (`titlePlace()`, `titlesIn()`).
 
 ## Attribution and licences
 
 - **Trove title metadata** (the title strings, state and issue counts already stored as `trove-newspaper-title-<id>`
   rows) is metadata under the Trove API terms. The build reads those title rows only, never an article row and never
-  article text (ToU §4.4(e); `npm run lint:trove`, and the loader test greps the script).
+  article text (ToU §4.4(e)).
 - **GLAM Workbench title locations** (`src/trove-newspaper-titles-locations-2026-11-23.csv`), MIT, Copyright (c) 2019
   Tim Sherratt; the licence travels with the copy as `src/LICENSE-glam-workbench.txt`, and with any export of a row
   whose `place_src` is `glam-workbench`. Fetched 2026-11-23 from
@@ -25,7 +24,7 @@ Plan: `docs/plans/entity-hubs-2026-11-13/01c-newspaper-places.md`.
 | File | What |
 |---|---|
 | `title-places.jsonl` | header (rule versions, build date, input hashes) + 1,953 rows |
-| `curated.jsonl` | hand rows; any field a hand row carries wins over the rules. **DRAFT — awaiting Nathan's review (P1c exit gate)** |
+| `curated.jsonl` | hand rows; any field a hand row carries wins over the rules. Draft: the hand rows are still under review. |
 | `src/` | the dated GLAM Workbench CSV and its MIT licence |
 
 Row: `{"publication_id","title","town","place_id","state","reach","audience","place_src","reach_src"}`.
@@ -35,7 +34,7 @@ Row: `{"publication_id","title","town","place_id","state","reach","audience","pl
 out unless asked).
 
 Hand row: `{"publication_id","place_id"?,"reach"?,"audience"?,"note"}`, the note a one-line source. The header line
-carries `draft` until Nathan's review.
+carries `draft` while the hand rows are under review.
 
 ## Rules
 
@@ -67,20 +66,11 @@ issue). 76 rows restate the rule value; 26 override it (reach, audience or place
 for review: the today's-size-versus-then calls (Melton, Sunbury, Healesville … drafted `local`) and the capital
 weeklies drafted `state-wide`.
 
-## Rebuild (by hand, $0)
+## Rebuild
 
-```bash
-# optional CSV refresh: one polite fetch, then update GLAM_CSV in the script and the sha256 above
-curl -fL -A "<INDEXER_USER_AGENT from src/lib/user-agent.ts>" -o reference-data/trove-titles/src/trove-newspaper-titles-locations-<date>.csv \
-  https://raw.githubusercontent.com/GLAM-Workbench/trove-newspapers/master/data/trove-newspaper-titles-locations.csv
-DATA_DIR=<data dir> ionice -c3 nice -n 19 npx tsx scripts/build-title-places.ts
-```
-
-The build opens the live DB read-only and runs one query, the title rows by primary-key range (`id >=
-'trove-newspaper-title-' AND id < 'trove-newspaper-title.' LIMIT 3000`, `SEARCH … USING INDEX
-sqlite_autoindex_search_records_1 (id>? AND id<?)`). It prints `[title-places] titles=… placed=… by_src=… reach=…`
-and one `[title-places] unplaced …` line per unplaced title. A bad curated row stops the build.
+Built by a script in Open History's private repository: the GLAM Workbench CSV and its sha256 are listed above, and the title rows come from Open History's database. A bad curated
+row stops the build.
 
 **Re-curation when more states are harvested:** articles cover VIC only today. When another state's articles land,
-draft its head the same way (≈ 400 more titles for 90 % of a full-catalogue article base, `newspapers.md` § 4) and put
+draft its head the same way (≈ 400 more titles for 90 % of a full-catalogue article base) and put
 the new rows through the same review.

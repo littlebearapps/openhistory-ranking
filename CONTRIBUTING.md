@@ -7,4 +7,6 @@ Thank you for looking.
 - **Pull requests aren't accepted.** This repository is a one-way export from a private repository, and each sync
   replaces the whole tree, so a merged change would be overwritten. If you have a fix, describe it in an issue and
   it will be made upstream.
+- **Questions and ideas** go in
+  [Discussions](https://github.com/littlebearapps/openhistory-ranking/discussions).
 - **Security problems:** please don't open a public issue. See [SECURITY.md](SECURITY.md).

@@ -1,8 +1,7 @@
 # Gazetteer — ABS suburbs, localities and urban centres
 
 `gazetteer.jsonl` lets search recognise a town or suburb typed in a query and turn it into a bounding box
-(`src/search/gazetteer.ts`, #987). It is query-side reference data: no record is stored, changed or re-embedded.
-Plan: `docs/plans/gazetteer-2026-11-13/`.
+(`src/search/gazetteer.ts`). It is query-side reference data: no record is stored, changed or re-embedded.
 
 ## Source and licence
 
@@ -39,7 +38,7 @@ The first line is a header, `{"edition", "sal_sha256", "ucl_sha256"}`. Every oth
   (Albury Part)" → "Albury"); a twin-town UCL keeps both ("Nowra - Bomaderry"), and either town matches it.
 - `bbox` comes from the GeoPackage R-tree (float32, so up to ~1 m outward), rounded to 4 decimals (~11 m).
 - **Datum:** GDA2020, which is within ~2 m of WGS84 — negligible against the 5–50 km boost radius, so the boxes are
-  used as WGS84 (the CLAUDE.md spatial invariant).
+  used as WGS84, the datum search uses throughout.
 - Dropped at build: "No usual address", "Migratory – Offshore – Shipping" and "Remainder of State" pseudo-areas;
   Other Territories and "Outside Australia" (no state code); and any SAL whose half-diagonal exceeds 100 km (D4;
   an outback locality's centre can sit far from its town, and the same-named UCL covers the town).
@@ -48,22 +47,8 @@ The first line is a header, `{"edition", "sal_sha256", "ucl_sha256"}`. Every oth
 `bigtowns.txt` lists the UCL ids whose one-word name resolves with no state cue (D11: ABS SOSR band ≥ 20,000,
 minus named exclusions); its header holds the read-only query that produced it. Rebuild it with each edition.
 
-## Rebuild (per ASGS edition, by hand — no cron)
+## Rebuild
 
-```bash
-mkdir -p /tmp/gazetteer-abs-src && cd /tmp/gazetteer-abs-src   # outside the repo
-UA="<INDEXER_USER_AGENT from src/lib/user-agent.ts>"
-curl -fL -A "$UA" -O "<SAL zip URL above>"
-curl -fL -A "$UA" -O "<UCL zip URL above>"
-unzip -o ASGS_Ed3_Non_ABS_Structures_GDA2020_updated_2025.zip '*.gpkg'
-unzip -o ASGS_2021_SUA_UCL_SOS_SOSR_GPKG_GDA2020.zip '*.gpkg'
-cd <repo>
-npx tsx scripts/build-gazetteer.ts \
-  --sal /tmp/gazetteer-abs-src/ASGS_Ed3_Non_ABS_Structures_GDA2020_updated_2025.gpkg \
-  --ucl /tmp/gazetteer-abs-src/ASGS_2021_SUA_UCL_SOS_SOSR_GPKG_GDA2020.gpkg
-npx tsx scripts/build-gazetteer.ts --eval benchmarks/gazetteer/tune
-```
-
-One polite download per file; the script opens both GeoPackages read-only and never touches the live DB. A new
+Built by a script in Open History's private repository; the inputs and their sha256 are listed above. A new
 edition renames the tables (`*_2021_*`), so the script fails loudly until its table names are updated. Any change
 to this folder or to `place-aliases.jsonl` changes `gazetteerGeneration()`.

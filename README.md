@@ -48,5 +48,11 @@ Each sync is one commit, `Sync from private @<commit>`. History before the first
 
 ## Feedback
 
-Issues are welcome, especially "this result ranked oddly" reports: use the **Ranking feedback** issue form. Pull
-requests aren't accepted, because this repository is overwritten by each sync. See [CONTRIBUTING.md](CONTRIBUTING.md).
+- **A result ranked oddly?** Use the **Ranking feedback** issue form.
+- **Questions and ideas:** post in [Discussions](https://github.com/littlebearapps/openhistory-ranking/discussions)
+  or email hello@openhistory.au.
+- **Pull requests aren't accepted,** because each sync overwrites this repository. If you have a fix, describe it in
+  an issue and it will be made upstream.
+
+Code comments cite `#NNN` issues and decision ids such as D12 or P4 from Open History's private repository, not
+issues here. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md).

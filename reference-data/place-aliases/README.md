@@ -4,8 +4,7 @@
 filed under another: Narrm/Naarm ↔ Melbourne, Uluru ↔ Ayers Rock, Sandhurst ↔ Bendigo. It is read by
 `src/search/place-aliases.ts` at startup. Query-side only: nothing is re-embedded and no stored record changes.
 
-Seeded from the research gate `docs/findings/2026-10-07-place-name-aliases.md`, approved by Nathan on 2026-10-07
-(`docs/plans/search-qa-2026-10-05/decisions.md` § D12 ruling).
+Seeded from a research review in October 2026.
 
 ## Rules
 
@@ -37,7 +36,7 @@ Seeded from the research gate `docs/findings/2026-10-07-place-name-aliases.md`, 
 
 A Traditional Owner body or community member can ask for a name to be corrected or removed (CARE Principles,
 Authority to Control; ATSILIRN Protocol 5.5). Email hello@openhistory.au, or open an issue on the public
-`littlebearapps/open-history-ranking` repository (internally it is tracked with the `area:cultural` label). A removal
+`littlebearapps/openhistory-ranking` repository. A removal
 request is actioned without needing a counter-authority.
 
 ## Indigenous place names
@@ -70,5 +69,5 @@ One JSON object per line:
             "spellings": ["Naarm"]}]}
 ```
 
-A malformed line is logged and skipped; the rest of the file still loads. `src/search/place-aliases.test.ts` checks
-the file against these rules in CI.
+A malformed line is logged and skipped; the rest of the file still loads. A test in Open History's private repository
+checks the file against these rules.
