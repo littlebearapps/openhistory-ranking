@@ -6,8 +6,8 @@
 // carrying the per-candidate `source` + `rerankScore` + input/final/fused ranks, so a
 // single captured rerank pass (explain=true) can be replayed offline.
 //
-// Pure: no DB, no vectors, no I/O. Emitted ONLY under explain=true — the non-explain
-// search path never calls this, so the production ordering surface stays byte-identical.
+// `buildRerankWindow` is pure (no DB, no vectors, no I/O) and emitted ONLY under explain=true — the non-explain
+// search path never calls it, so the production ordering surface stays byte-identical.
 //
 // Rank semantics (deliberately three distinct ranks):
 //   - rerankInputRank : position in the reranker-INPUT window (boostedScore order) — the
@@ -17,6 +17,27 @@
 //                       never by re-sorting rerankScore offline (ties / missing scores /
 //                       stable-sort quirks make an offline re-sort diverge from live output).
 //   - fusedRank       : position in the post-filter fused pool — a fusion-vs-rerank diagnostic.
+
+import { envVar } from "../lib/env.js";
+
+/** #1670 — places in the rerank window kept for relaxed keyword hits. UNMEASURED; joins RANKING_CONSTANTS if it's flipped on. */
+export const RERANK_RELAXED_SLOTS = 10;
+
+/** #1670 — default OFF: switching it on changes results, so it waits for an eval. */
+export function rerankRelaxedEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
+  return envVar("RERANK_RELAXED", env) === "true";
+}
+
+/**
+ * The reranker's input: the first `count` pooled ids, with the last places given to the first relaxed keyword hits that
+ * are in the pool but outside it. At weight 0.5 fusion ranks a relaxed-only hit under the vector leg's 180th row.
+ */
+export function withRelaxedSlots(pool: readonly string[], relaxed: readonly string[], count: number): string[] {
+  const rest = new Set(pool.slice(count));
+  const slots = Math.min(RERANK_RELAXED_SLOTS, Math.floor(count / 2));
+  const kept = relaxed.filter((id) => rest.has(id)).slice(0, slots);
+  return [...pool.slice(0, count - kept.length), ...kept];
+}
 
 export interface RerankWindowRow {
   id: string;
