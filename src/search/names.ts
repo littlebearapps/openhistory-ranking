@@ -84,6 +84,7 @@ const SOURCE_HINTS: Record<string, string[]> = {
   "ga-hap": ["aerial photo", "aerial photograph", "geoscience", "ga hap"],
   "pm-transcripts": ["prime minister", "pm transcript", "curtin", "menzies", "hawke", "keating", "howard", "rudd", "gillard", "chifley", "whitlam"],
   qagoma: ["qagoma", "queensland art gallery", "gallery of modern art"],
+  "wa-museum": ["wa museum", "western australian museum", "shipwreck"],
 };
 
 // =============================================================================

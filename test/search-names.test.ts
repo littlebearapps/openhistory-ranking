@@ -16,7 +16,7 @@ describe("detectFormatIntent (#654)", () => {
 describe("detectSourceHints (#654)", () => {
   it("returns every source whose keyword appears as a substring, in table order", () => {
     expect(detectSourceHints("Menzies newspaper coverage")).toEqual(["trove", "pm-transcripts"]);
-    expect(detectSourceHints("VPRS 515 heritage listed shipwreck")).toEqual(["prov", "vhd"]);
+    expect(detectSourceHints("VPRS 515 heritage listed shipwreck")).toEqual(["prov", "vhd", "wa-museum"]);
   });
   it("returns [] for a query with no hint", () => {
     expect(detectSourceHints("eureka stockade")).toEqual([]);

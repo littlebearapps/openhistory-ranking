@@ -200,7 +200,8 @@ export type DataSource =
   | "ghap"
   | "ga-hap"
   | "pm-transcripts"
-  | "qagoma";
+  | "qagoma"
+  | "wa-museum";
 
 export const ALL_SOURCES: DataSource[] = [
   "vhd",
@@ -214,6 +215,7 @@ export const ALL_SOURCES: DataSource[] = [
   "ga-hap",
   "pm-transcripts",
   "qagoma",
+  "wa-museum",
 ];
 
 export const SOURCE_URLS: Record<DataSource, string> = {
@@ -228,6 +230,7 @@ export const SOURCE_URLS: Record<DataSource, string> = {
   "ga-hap": "https://www.ga.gov.au/",
   "pm-transcripts": "https://pmtranscripts.pmc.gov.au/",
   qagoma: "https://collection.qagoma.qld.gov.au/",
+  "wa-museum": "https://museum.wa.gov.au/",
 };
 
 export const SOURCE_LICENSES: Record<DataSource, string> = {
@@ -242,6 +245,7 @@ export const SOURCE_LICENSES: Record<DataSource, string> = {
   "ga-hap": "CC-BY-4.0",
   "pm-transcripts": "Crown Copyright",
   qagoma: "CC-BY-4.0",
+  "wa-museum": "CC-BY-4.0",
 };
 
 // =============================================================================
