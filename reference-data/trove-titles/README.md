@@ -9,7 +9,8 @@ input changes and nothing is re-embedded (D23, D25). Published in is never `abou
 
 - **Trove title metadata** (the title strings, state and issue counts already stored as `trove-newspaper-title-<id>`
   rows) is metadata under the Trove API terms. The build reads those title rows only, never an article row and never
-  article text (ToU §4.4(e)).
+  article text (ToU §4.4(e)). Trove publishes no open licence for it, so `title-places.jsonl` and `curated.jsonl` carry
+  no reuse licence from Open History.
 - **GLAM Workbench title locations** (`src/trove-newspaper-titles-locations-2026-11-23.csv`), MIT, Copyright (c) 2019
   Tim Sherratt; the licence travels with the copy as `src/LICENSE-glam-workbench.txt`, and with any export of a row
   whose `place_src` is `glam-workbench`. Fetched 2026-11-23 from

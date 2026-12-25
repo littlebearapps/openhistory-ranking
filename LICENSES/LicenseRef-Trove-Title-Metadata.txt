@@ -1,0 +1,9 @@
+Trove newspaper title metadata
+
+The newspaper titles, title ids and issue counts in these files come from Trove (National Library of Australia). The
+library publishes no open licence for this metadata. Open History uses it under the Trove API Terms of Use, and
+grants no licence to reuse it. Before you reuse it, read the library's terms:
+https://trove.nla.gov.au/about/create-something/using-api/trove-api-terms-use
+
+Place ids are based on Australian Bureau of Statistics data, CC BY 4.0. Rows whose place_src is glam-workbench use
+places from the GLAM Workbench, MIT, Copyright (c) 2019 Tim Sherratt.

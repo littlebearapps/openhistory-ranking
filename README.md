@@ -42,6 +42,9 @@ Each sync is one commit, `Sync from private @<commit>`. History before the first
 - Third-party reference data keeps its own licence and credit, listed in each folder's README and in `REUSE.toml`:
   ABS data (CC BY 4.0), VICNAMES from DataVic (CC BY 4.0), Wikidata (CC0) and the GLAM Workbench newspaper
   locations ([MIT](LICENSES/MIT.txt)).
+- Trove newspaper titles (`title-places.jsonl` and `curated.jsonl` in `reference-data/trove-titles/`) are used under
+  the Trove API Terms of Use. Open History can't license them to you, so
+  [check the library's terms](LICENSES/LicenseRef-Trove-Title-Metadata.txt) before you reuse them.
 - Record metadata shown in Open History stays under each institution's own licence; none of it is in this repository.
 
 `REUSE.toml` records which licence covers which file.

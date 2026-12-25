@@ -42,6 +42,21 @@ precedence = "aggregate"
 SPDX-FileCopyrightText = "Wikidata contributors"
 SPDX-License-Identifier = "CC0-1.0"
 
+# Trove title metadata: no open licence exists for it, so none is granted here.
+[[annotations]]
+path = ["reference-data/trove-titles/title-places.jsonl"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = ["National Library of Australia and Trove contributors (title metadata)", "2019 Tim Sherratt (GLAM Workbench places)", "Commonwealth of Australia (Australian Bureau of Statistics) (place ids)"]
+SPDX-License-Identifier = "LicenseRef-Trove-Title-Metadata AND MIT AND CC-BY-4.0"
+SPDX-FileComment = "Trove newspaper title metadata, used under the Trove API Terms of Use: Open History grants no licence to reuse it. Rows with place_src glam-workbench use GLAM Workbench places (MIT). Place ids are based on ABS data (CC BY 4.0)."
+
+[[annotations]]
+path = ["reference-data/trove-titles/curated.jsonl"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "National Library of Australia and Trove contributors (title metadata)"
+SPDX-License-Identifier = "LicenseRef-Trove-Title-Metadata"
+SPDX-FileComment = "Trove newspaper title metadata, used under the Trove API Terms of Use. Open History grants no licence to reuse it."
+
 [[annotations]]
 path = ["reference-data/trove-titles/src/trove-newspaper-titles-locations-2026-11-23.csv", "reference-data/trove-titles/src/LICENSE-glam-workbench.txt"]
 precedence = "aggregate"
